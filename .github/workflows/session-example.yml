@@ -1,0 +1,40 @@
+name: Session example
+on:
+  pull_request:
+    paths:
+      - 'examples/express-session-parse/**'
+      - 'lib/**'
+      - 'index.js'
+      - '.github/workflows/session-example.yml'
+permissions:
+  contents: read
+jobs:
+  behavior:
+    runs-on: ubuntu-22.04
+    strategy:
+      matrix:
+        node: ['8.3.0', '20']
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - run: npm install --ignore-scripts --no-audit
+        working-directory: examples/express-session-parse
+      - run: node session.test.js
+        working-directory: examples/express-session-parse
+  audit:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: npm install --ignore-scripts --no-audit
+        working-directory: examples/express-session-parse
+      - run: npm audit --omit=dev
+        working-directory: examples/express-session-parse

@@ -3,7 +3,7 @@
 const session = require('express-session');
 const express = require('express');
 const http = require('http');
-const uuid = require('uuid');
+const { randomBytes } = require('crypto');
 
 const WebSocket = require('../..');
 
@@ -30,7 +30,7 @@ app.post('/login', function (req, res) {
   //
   // "Log in" user and set userId to session.
   //
-  const id = uuid.v4();
+  const id = randomBytes(16).toString('hex');
 
   console.log(`Updating session for user ${id}`);
   req.session.userId = id;
